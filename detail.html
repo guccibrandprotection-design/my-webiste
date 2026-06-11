@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Suter-Stock - Acquire Digital Resource License</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=Montserrat:wght@200;300;400;500;600&display=swap" rel="stylesheet">
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['"Montserrat"', 'sans-serif'],
+                        title: ['"Cinzel"', 'serif'],
+                    },
+                    colors: {
+                        brand: {
+                            gold: '#b8926a',
+                            lightBg: '#faf9f6',
+                            darkText: '#1c1c1c',
+                            mutedText: '#6e6e6e',
+                            border: '#eae6df',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        .anti-theft-shield {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 85%; /* Leave the bottom 15% clear for video control bar access */
+            z-index: 40;
+            background: rgba(255, 255, 255, 0.001);
+            user-select: none;
+            -webkit-user-select: none;
+            pointer-events: auto;
+        }
+    </style>
+</head>
+<body class="bg-brand-lightBg text-brand-darkText font-sans min-h-screen flex flex-col justify-between antialiased">
+
+    <!-- Header -->
+    <header class="border-b border-brand-border py-5 px-6 md:px-12 bg-white flex justify-between items-center">
+        <a href="index.html" class="font-title tracking-[0.25em] text-xl font-bold text-brand-darkText hover:text-brand-gold transition flex items-center gap-1.5">
+            SUTER<span class="text-brand-gold font-light">STOCK</span>
+        </a>
+        <a href="index.html" class="text-xs tracking-widest uppercase hover:text-brand-gold transition flex items-center gap-2">
+            <i class="fa-solid fa-arrow-left"></i> Back to Gallery
+        </a>
+    </header>
+
+    <!-- Main Product Layout (Matching Shutterstock detailed interface concept) -->
+    <main class="max-w-7xl mx-auto px-6 py-10 md:py-16 flex-grow w-full">
+        <!-- Breadcrumb navigation -->
+        <nav class="text-[11px] text-brand-mutedText mb-6 flex items-center gap-2">
+            <a href="index.html" class="hover:text-brand-darkText">Home</a>
+            <i class="fa-solid fa-chevron-right text-[8px]"></i>
+            <span id="breadcrumb-type" class="capitalize">Photo</span>
+            <i class="fa-solid fa-chevron-right text-[8px]"></i>
+            <span id="breadcrumb-title" class="font-medium text-brand-darkText truncate max-w-[200px]">Detail</span>
+        </nav>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-10">
+            <!-- Left Side: Large Protected Media Viewer -->
+            <div class="lg:col-span-7 space-y-4">
+                <div class="relative bg-white border border-brand-border rounded-3xl overflow-hidden aspect-[4/3] flex items-center justify-center group shadow-sm">
+                    <!-- Transparent anti-theft shield -->
+                    <div class="anti-theft-shield" oncontextmenu="return false;"></div>
+                    
+                    <!-- Media container -->
+                    <img id="product-image" src="" alt="Main preview image" class="w-full h-full object-cover hidden">
+                    <video id="product-video" src="" loop muted autoplay controls playsinline class="w-full h-full object-cover hidden"></video>
+                </div>
+
+                <!-- Commercial specs widget -->
+                <div class="bg-white border border-brand-border rounded-2xl p-4 flex justify-between text-xs text-brand-mutedText">
+                    <div>
+                        <span class="block text-[10px] uppercase font-bold tracking-wider text-brand-darkText mb-1">Author Studio</span>
+                        <span id="product-seller" class="font-semibold text-brand-gold">@sander_media</span>
+                    </div>
+                    <div class="text-right">
+                        <span class="block text-[10px] uppercase font-bold tracking-wider text-brand-darkText mb-1">Security Token</span>
+                        <span class="font-mono" id="product-token">SECURE-STK-X843</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Right Side: Licensing Checkout Panel -->
+            <div class="lg:col-span-5 space-y-6">
+                <div class="bg-white border border-brand-border rounded-3xl p-6 md:p-8 shadow-sm space-y-6">
+                    <div>
+                        <span class="bg-brand-lightGold/60 text-brand-gold border border-brand-gold/20 text-[9px] font-bold py-1 px-3.5 rounded-full inline-block uppercase tracking-wider mb-3">Verified Original Stock</span>
+                        <h1 id="product-title" class="text-xl md:text-2xl font-title tracking-wide text-brand-darkText leading-tight">Harvest curves in Mu Cang Chai</h1>
+                        <p id="product-description" class="text-brand-mutedText text-xs mt-2 leading-relaxed">Full resolution clean file download (ZIP package containing original RAW and JPEG formats). Shielded by platform escrow security protocols.</p>
+                    </div>
+
+                    <!-- P2P Licensing terms selection (Simulating Shutterstock subscription box) -->
+                    <div class="space-y-3">
+                        <label class="block text-[10px] font-bold text-brand-darkText uppercase tracking-widest">Select License Tier</label>
+                        
+                        <!-- Tier 1 -->
+                        <div class="border border-brand-gold rounded-2xl p-4 bg-brand-lightBg/30 flex justify-between items-center cursor-pointer">
+                            <div class="flex items-center gap-3">
+                                <input type="radio" checked name="license-tier" class="accent-brand-gold">
+                                <div class="text-xs">
+                                    <span class="font-bold block text-brand-darkText">Standard Commercial License</span>
+                                    <span class="text-brand-mutedText text-[10px]">Single user, digital advertising channels</span>
+                                </div>
+                            </div>
+                            <span class="text-sm font-bold text-brand-gold" id="product-price-usd">$19.99</span>
+                        </div>
+                        
+                        <!-- Tier 2 -->
+                        <div class="border border-brand-border hover:border-brand-gold rounded-2xl p-4 flex justify-between items-center cursor-pointer transition">
+                            <div class="flex items-center gap-3">
+                                <input type="radio" name="license-tier" class="accent-brand-gold">
+                                <div class="text-xs">
+                                    <span class="font-bold block text-brand-darkText">Extended Commercial License</span>
+                                    <span class="text-brand-mutedText text-[10px]">Multi-seat, broadcast television and prints</span>
+                                </div>
+                            </div>
+                            <span class="text-sm font-bold text-brand-mutedText" id="product-extended-price">$99.00</span>
+                        </div>
+                    </div>
+
+                    <!-- Conversion rate detail -->
+                    <div class="bg-brand-lightBg border border-brand-border rounded-xl p-4 flex justify-between items-center text-xs">
+                        <span class="text-brand-mutedText">Escrow exchange value:</span>
+                        <span class="text-sm font-bold text-emerald-600"><span id="product-price-vnd">0</span> VND</span>
+                    </div>
+
+                    <!-- Peer-to-Peer banking transfer steps -->
+                    <div class="bg-brand-lightBg/50 border border-brand-border rounded-xl p-4 text-[11px] space-y-2 font-mono">
+                        <div class="flex justify-between"><span class="text-brand-mutedText font-sans text-[10px]">Bank Institution:</span><span class="text-brand-darkText font-bold">MBBANK</span></div>
+                        <div class="flex justify-between"><span class="text-brand-mutedText font-sans text-[10px]">Account number:</span><span class="text-brand-gold font-bold select-all">0968686868</span></div>
+                        <div class="flex justify-between"><span class="text-brand-mutedText font-sans text-[10px]">Account Name:</span><span class="text-brand-darkText">NGUYEN VAN SANDER</span></div>
+                        <div class="flex justify-between"><span class="text-brand-mutedText font-sans text-[10px]">Payment Memo:</span><span id="product-memo" class="text-brand-darkText font-bold select-all">SUTERSTOCK 304829</span></div>
+                    </div>
+
+                    <!-- Direct Telegram Verify CTA -->
+                    <a id="product-telegram-btn" href="#" target="_blank" class="w-full bg-[#1c1c1c] hover:bg-brand-gold text-white font-semibold text-xs tracking-widest uppercase py-4 px-6 rounded-xl transition duration-300 flex items-center justify-center gap-2 shadow-sm text-center">
+                        <i class="fa-brands fa-telegram text-base"></i> Send Invoice to Telegram
+                    </a>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-brand-darkText text-white py-8 px-6 text-center text-xs border-t border-brand-border">
+        <p class="text-brand-mutedText">© 2026 Suter-Stock. License Registry Desk.</p>
+    </footer>
+
+    <!-- Script to dynamically load products based on query parameters -->
+    <script>
+        const USD_TO_VND_RATE = 25450;
+
+        // Mock database
+        const mockDatabase = {
+            "v-sapa-autumn": {
+                type: "video",
+                title: "Autumn Fields in Sapa Valley",
+                description: "Yellow terraced fields captured in pristine 4K resolution under the soft autumn sunlight of Muong Hoa.",
+                price: 19.99,
+                seller: "sander_media",
+                mediaUrl: "https://www.youtube.com/watch?v=6Q8clgHW09g"
+            },
+            "v-hanoi-street": {
+                type: "video",
+                title: "Rain Showers in Hanoi Old Quarter",
+                description: "A slow-paced street view of Hanoi through traditional rickshaws traveling by Hoan Kiem Lake.",
+                price: 14.50,
+                seller: "hanoian_creations",
+                mediaUrl: "https://www.youtube.com/watch?v=6Q8clgHW09g"
+            },
+            "p-hagiang-kid-1": {
+                type: "photo",
+                title: "Highland Boy of Ha Giang",
+                description: "Pristine individual portrait capturing the raw gaze of a local boy wearing traditional woven headgear.",
+                price: 9.99,
+                seller: "newbie_photographer",
+                thumbnail: "https://images.unsplash.com/photo-1488521787991-ed7bbaae773c?auto=format&fit=crop&q=80&w=800"
+            },
+            "p-hagiang-kid-2": {
+                type: "photo",
+                title: "Smiling Girl in Highland Field",
+                description: "Pristine individual close-up portrait of a local girl in buckwheat flower fields, Ha Giang.",
+                price: 9.99,
+                seller: "newbie_photographer",
+                thumbnail: "https://images.unsplash.com/photo-1503919545889-aef636e10ad4?auto=format&fit=crop&q=80&w=800"
+            },
+            "p-mucangchai-terrace": {
+                type: "photo",
+                title: "Golden Hour Rice Terrace Print",
+                description: "Individual fine art photography crop focusing on the geometric layout of Mu Cang Chai rice curves.",
+                price: 12.00,
+                seller: "sander_media",
+                thumbnail: "https://images.unsplash.com/photo-1500627869374-13cd993b1115?auto=format&fit=crop&q=80&w=800"
+            },
+            "p-vietnam-coastline": {
+                type: "photo",
+                title: "Misty Sunrise Over Halong Bay Peak",
+                description: "Individual fine art print capturing a singular limestone peak floating above calm waters.",
+                price: 15.00,
+                seller: "sander_media",
+                thumbnail: "https://images.unsplash.com/photo-1528127269322-539801943592?auto=format&fit=crop&q=80&w=800"
+            }
+        };
+
+        // Script to dynamically load products based on query parameters
+        window.addEventListener('DOMContentLoaded', () => {
+            const params = new URLSearchParams(window.location.search);
+            const id = params.get('id') || 'p-mucangchai-terrace';
+            
+            // Read local assets first
+            let localDb = {};
+            try {
+                const stored = localStorage.getItem('suter_local_assets');
+                if(stored) {
+                    localDb = JSON.parse(stored);
+                }
+            } catch(e) {
+                console.error("Failed to parse local database storage", e);
+            }
+
+            const combinedDb = Object.assign({}, mockDatabase, localDb);
+            const item = combinedDb[id];
+
+            if(!item) {
+                alert("Visual item not found!");
+                window.location.href = "index.html";
+                return;
+            }
+
+            // Fill text
+            document.getElementById('breadcrumb-type').textContent = item.type;
+            document.getElementById('breadcrumb-title').textContent = item.title;
+            document.getElementById('product-title').textContent = item.title;
+            document.getElementById('product-description').textContent = item.description;
+            document.getElementById('product-seller').textContent = `@${item.seller}`;
+            document.getElementById('product-price-usd').textContent = `$${item.price.toFixed(2)}`;
+            
+            const extendedPrice = (item.price * 5).toFixed(2);
+            document.getElementById('product-extended-price').textContent = `$${extendedPrice}`;
+
+            const priceVnd = Math.round(item.price * USD_TO_VND_RATE);
+            document.getElementById('product-price-vnd').textContent = priceVnd.toLocaleString('vi-VN');
+
+            const token = `SECURE-STK-${Math.floor(1000 + Math.random() * 9000)}`;
+            document.getElementById('product-token').textContent = token;
+            
+            const transactionId = Math.floor(100000 + Math.random() * 900000);
+            const memoText = `SUTERSTOCK ${transactionId}`;
+            document.getElementById('product-memo').textContent = memoText;
+
+            // Fill visual asset
+            const imgEl = document.getElementById('product-image');
+            const videoEl = document.getElementById('product-video');
+
+            if(item.type === 'video') {
+                if(item.mediaUrl.includes('youtube.com') || item.mediaUrl.includes('youtu.be')) {
+                    // Extract Video ID
+                    let videoId = '';
+                    if(item.mediaUrl.includes('v=')) {
+                        videoId = item.mediaUrl.split('v=')[1].split('&')[0];
+                    } else {
+                        videoId = item.mediaUrl.split('/').pop();
+                    }
+                    
+                    // Create dynamic iframe player
+                    const container = videoEl.parentElement;
+                    videoEl.remove();
+                    
+                    const iframe = document.createElement('iframe');
+                    iframe.id = "product-video";
+                    iframe.className = "w-full h-full object-cover";
+                    iframe.src = `https://www.youtube.com/embed/${videoId}?autoplay=1&mute=1&loop=1&playlist=${videoId}`;
+                    iframe.title = "YouTube Video Preview";
+                    iframe.frameBorder = "0";
+                    iframe.allow = "accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share";
+                    iframe.allowFullscreen = true;
+                    
+                    container.appendChild(iframe);
+                } else {
+                    videoEl.src = item.mediaUrl;
+                    videoEl.classList.remove('hidden');
+                }
+            } else {
+                imgEl.src = item.thumbnail;
+                imgEl.classList.remove('hidden');
+            }
+
+            // Set dynamic QR code MBBank
+            const encodedText = encodeURIComponent(`STK: 0968686868 | MBBANK | NGUYEN VAN SANDER | SO TIEN: ${priceVnd} VND | ND: ${memoText}`);
+            const qrImage = document.getElementById('checkout-qr-image');
+            qrImage.src = `https://api.qrserver.com/v1/create-qr-code/?size=180x180&data=${encodedText}`;
+
+            // Build Telegram dynamic deep-link message
+            const chatInputString = `Hello SanderMedia, I want to license: "${item.title}" (ID: ${id}) from Shop @${item.seller} for $${item.price.toFixed(2)} USD (${priceVnd.toLocaleString('vi-VN')} VND). Memo: ${memoText}. Here is my bank transfer screenshot: [Attach receipt image]`;
+            document.getElementById('product-telegram-btn').href = `https://t.me/sandermedia?text=${encodeURIComponent(chatInputString)}`;
+        });
+    </script>
+</body>
+</html>
